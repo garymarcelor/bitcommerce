@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>BitCommerce — Tech Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F47C20;
+    --orange-dark: #D4620F;
+    --orange-light: #FFA550;
+    --black: #111111;
+    --dark: #1A1A1A;
+    --gray-dark: #2A2A2A;
+    --gray: #555555;
+    --gray-light: #BBBBBB;
+    --white: #F8F8F8;
+    --surface: #FFFFFF;
+    --border: #E8E8E8;
+    --success: #22C55E;
+    --error: #EF4444;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    position: sticky; top:0; z-index:100;
+    background: var(--black);
+    padding: 14px 20px;
+    display: flex; align-items:center; justify-content:space-between;
+    border-bottom: 2px solid var(--orange);
+  }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo img { height:36px; }
+  .header-actions { display:flex; gap:16px; align-items:center; }
+  .btn-icon {
+    background:none; border:none; cursor:pointer;
+    color: var(--white); font-size:22px; position:relative;
+    width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+    border-radius:8px; transition: background 0.2s;
+  }
+  .btn-icon:hover { background: var(--gray-dark); }
+  .badge {
+    position:absolute; top:-4px; right:-4px;
+    background: var(--orange); color:var(--white);
+    font-size:10px; font-weight:700; font-family:'Space Mono',monospace;
+    width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border: 2px solid var(--black);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .badge.bump { transform: scale(1.5); }
+
+  /* ─── SEARCH ─── */
+  .search-bar {
+    background: var(--dark); padding: 12px 20px;
+    position: sticky; top:66px; z-index:99;
+  }
+  .search-input {
+    width:100%; background: var(--gray-dark); border: 1px solid #333;
+    border-radius:10px; padding: 10px 16px 10px 40px;
+    color: var(--white); font-family:'Syne',sans-serif; font-size:14px;
+    outline:none; transition: border-color 0.2s;
+  }
+  .search-input::placeholder { color: var(--gray); }
+  .search-input:focus { border-color: var(--orange); }
+  .search-wrap { position:relative; }
+  .search-icon {
+    position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    color: var(--gray); font-size:16px; pointer-events:none;
+  }
+
+  /* ─── CATEGORIES ─── */
+  .categories {
+    display:flex; gap:10px; padding: 16px 20px;
+    overflow-x:auto; scrollbar-width:none;
+  }
+  .categories::-webkit-scrollbar { display:none; }
+  .cat-btn {
+    white-space:nowrap; padding: 8px 18px;
+    border-radius:100px; border: 2px solid var(--border);
+    background: var(--surface); color: var(--gray);
+    font-family:'Syne',sans-serif; font-size:13px; font-weight:600;
+    cursor:pointer; transition: all 0.2s; flex-shrink:0;
+  }
+  .cat-btn.active, .cat-btn:hover {
+    background: var(--orange); border-color: var(--orange);
+    color: var(--white);
+  }
+
+  /* ─── HERO BANNER ─── */
+  .hero {
+    margin: 0 20px 20px;
+    background: linear-gradient(135deg, var(--black) 0%, var(--gray-dark) 100%);
+    border-radius: 20px; overflow:hidden; position:relative;
+    padding: 28px 24px; min-height:160px;
+    border: 1px solid #333;
+  }
+  .hero::after {
+    content:''; position:absolute; right:-20px; top:-20px;
+    width:180px; height:180px;
+    background: radial-gradient(circle, rgba(244,124,32,0.25) 0%, transparent 70%);
+    border-radius:50%;
+  }
+  .hero-tag {
+    display:inline-block; background: var(--orange);
+    color:var(--white); font-size:11px; font-weight:700;
+    padding: 4px 12px; border-radius:100px; margin-bottom:10px;
+    font-family:'Space Mono',monospace; letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .hero h2 {
+    color:var(--white); font-size:22px; font-weight:800; line-height:1.2;
+    margin-bottom:8px;
+  }
+  .hero h2 span { color: var(--orange); }
+  .hero p { color:var(--gray-light); font-size:13px; margin-bottom:16px; }
+  .hero-btn {
+    display:inline-block; background: var(--orange);
+    color:var(--white); font-weight:700; font-size:13px;
+    padding: 10px 22px; border-radius:10px; border:none; cursor:pointer;
+    font-family:'Syne',sans-serif; transition: background 0.2s;
+  }
+  .hero-btn:hover { background: var(--orange-dark); }
+
+  /* ─── SECTION ─── */
+  .section { margin-bottom: 28px; }
+  .section-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 0 20px; margin-bottom:14px;
+  }
+  .section-title { font-size:18px; font-weight:800; color:var(--black); }
+  .see-all {
+    font-size:13px; color:var(--orange); font-weight:700;
+    cursor:pointer; text-decoration:none; background:none; border:none;
+    font-family:'Syne',sans-serif;
+  }
+
+  /* ─── PRODUCTS GRID ─── */
+  .products-grid {
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap:14px; padding: 0 20px;
+  }
+  .product-card {
+    background: var(--surface); border-radius:16px;
+    border: 1px solid var(--border); overflow:hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position:relative;
+  }
+  .product-card:active { transform:scale(0.97); }
+  .product-img-wrap {
+    width:100%; aspect-ratio:1; overflow:hidden;
+    background: #f5f5f5; position:relative;
+  }
+  .product-img-wrap img {
+    width:100%; height:100%; object-fit:cover;
+    transition: transform 0.3s;
+  }
+  .product-card:hover .product-img-wrap img { transform:scale(1.05); }
+  .product-badge {
+    position:absolute; top:8px; left:8px;
+    background:var(--orange); color:var(--white);
+    font-size:10px; font-weight:700; padding: 3px 8px;
+    border-radius:100px; font-family:'Space Mono',monospace;
+    text-transform:uppercase;
+  }
+  .product-info { padding: 12px; }
+  .product-name {
+    font-size:13px; font-weight:700; color:var(--black);
+    margin-bottom:4px; line-height:1.3;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .product-price {
+    font-size:16px; font-weight:800; color:var(--orange);
+    font-family:'Space Mono',monospace;
+  }
+  .product-price-old {
+    font-size:12px; color:var(--gray-light); text-decoration:line-through;
+    font-family:'Space Mono',monospace;
+  }
+  .btn-add-cart {
+    width:100%; margin-top:10px; padding: 9px;
+    background: var(--black); color:var(--white);
+    border:none; border-radius:10px; cursor:pointer;
+    font-family:'Syne',sans-serif; font-size:13px; font-weight:700;
+    transition: background 0.2s; display:flex; align-items:center;
+    justify-content:center; gap:6px;
+  }
+  .btn-add-cart:hover { background: var(--orange); }
+  .btn-add-cart:active { transform:scale(0.97); }
+
+  /* ─── HORIZONTAL SCROLL PRODUCTS ─── */
+  .products-scroll {
+    display:flex; gap:14px; padding: 0 20px;
+    overflow-x:auto; scrollbar-width:none;
+  }
+  .products-scroll::-webkit-scrollbar { display:none; }
+  .product-card-sm {
+    flex-shrink:0; width:160px;
+    background: var(--surface); border-radius:16px;
+    border:1px solid var(--border); overflow:hidden;
+    transition: transform 0.2s;
+  }
+  .product-card-sm:active { transform:scale(0.97); }
+  .product-card-sm .product-img-wrap { aspect-ratio:1; }
+
+  /* ─── BOTTOM NAV ─── */
+  .bottom-nav {
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:430px;
+    background:var(--black); border-top: 2px solid var(--orange);
+    display:flex; z-index:200; padding: 8px 0 env(safe-area-inset-bottom);
+  }
+  .nav-item {
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; gap:3px; padding:6px 4px;
+    cursor:pointer; color:var(--gray); transition:color 0.2s;
+    border:none; background:none; font-family:'Syne',sans-serif;
+    font-size:10px; font-weight:600; position:relative;
+  }
+  .nav-item.active, .nav-item:hover { color:var(--orange); }
+  .nav-item svg { font-size:22px; }
+  .nav-badge {
+    position:absolute; top:2px; right:calc(50% - 16px);
+    background:var(--orange); color:var(--white);
+    font-size:9px; font-weight:700; font-family:'Space Mono',monospace;
+    width:16px; height:16px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--black);
+  }
+
+  /* ─── TOAST ─── */
+  .toast-container {
+    position:fixed; top:80px; left:50%; transform:translateX(-50%);
+    z-index:999; display:flex; flex-direction:column; gap:8px;
+    width:90%; max-width:390px; pointer-events:none;
+  }
+  .toast {
+    background:var(--black); color:var(--white);
+    padding: 12px 18px; border-radius:12px;
+    display:flex; align-items:center; gap:10px;
+    border-left: 4px solid var(--orange);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    font-size:13px; font-weight:600; pointer-events:all;
+  }
+  .toast.success { border-left-color: var(--success); }
+  .toast.error { border-left-color: var(--error); }
+  .toast.exit { animation: toastOut 0.3s ease forwards; }
+  @keyframes toastIn { from { opacity:0; transform:translateY(-20px) scale(0.9); } to { opacity:1; transform:translateY(0) scale(1); } }
+  @keyframes toastOut { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-10px); } }
+  .toast-icon { font-size:18px; }
+
+  /* ─── MODAL BASE ─── */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.6);
+    z-index:300; display:none; align-items:flex-end;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-sheet {
+    background:var(--surface); width:100%; max-width:430px;
+    margin:0 auto; border-radius:24px 24px 0 0;
+    padding: 20px 24px 40px;
+    max-height:92vh; overflow-y:auto;
+    animation: slideUp 0.3s cubic-bezier(0.34,1.2,0.64,1);
+  }
+  @keyframes slideUp { from { transform:translateY(100%); } to { transform:translateY(0); } }
+  .modal-handle {
+    width:40px; height:4px; background:var(--border);
+    border-radius:100px; margin: 0 auto 20px;
+  }
+  .modal-title {
+    font-size:20px; font-weight:800; margin-bottom:20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .btn-close {
+    background:var(--border); border:none; border-radius:50%;
+    width:32px; height:32px; cursor:pointer; font-size:18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ─── CART ─── */
+  .cart-item {
+    display:flex; gap:14px; align-items:center;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-img {
+    width:72px; height:72px; border-radius:12px; overflow:hidden;
+    flex-shrink:0; background:#f5f5f5;
+  }
+  .cart-item-img img { width:100%; height:100%; object-fit:cover; }
+  .cart-item-info { flex:1; min-width:0; }
+  .cart-item-name { font-size:13px; font-weight:700; margin-bottom:4px; }
+  .cart-item-price { font-size:15px; font-weight:800; color:var(--orange); font-family:'Space Mono',monospace; }
+  .qty-control {
+    display:flex; align-items:center; gap:8px; margin-top:8px;
+  }
+  .qty-btn {
+    width:28px; height:28px; border-radius:8px;
+    border: 2px solid var(--border); background:none; cursor:pointer;
+    font-size:16px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; transition: all 0.2s; color:var(--black);
+  }
+  .qty-btn:hover { border-color:var(--orange); color:var(--orange); }
+  .qty-val { font-family:'Space Mono',monospace; font-weight:700; font-size:14px; min-width:20px; text-align:center; }
+  .btn-remove {
+    background:none; border:none; cursor:pointer;
+    color:var(--gray-light); font-size:20px;
+    transition:color 0.2s; padding:4px;
+  }
+  .btn-remove:hover { color:var(--error); }
+  .cart-total {
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 16px 0; margin-top:8px;
+    border-top: 2px solid var(--black);
+  }
+  .cart-total-label { font-size:16px; font-weight:700; }
+  .cart-total-val { font-size:22px; font-weight:800; color:var(--orange); font-family:'Space Mono',monospace; }
+  .btn-checkout {
+    width:100%; padding:16px; background:var(--orange);
+    color:var(--white); border:none; border-radius:14px;
+    font-family:'Syne',sans-serif; font-size:16px; font-weight:800;
+    cursor:pointer; transition: background 0.2s;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn-checkout:hover { background:var(--orange-dark); }
+  .cart-empty {
+    text-align:center; padding: 40px 0;
+    color:var(--gray); font-size:14px;
+  }
+  .cart-empty-icon { font-size:48px; margin-bottom:12px; }
+
+  /* ─── PRODUCT DETAIL ─── */
+  .detail-img {
+    width:100%; aspect-ratio:1; border-radius:16px;
+    overflow:hidden; background:#f5f5f5; margin-bottom:16px;
+  }
+  .detail-img img { width:100%; height:100%; object-fit:cover; }
+  .detail-name { font-size:20px; font-weight:800; margin-bottom:8px; }
+  .detail-price-row { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .detail-price { font-size:28px; font-weight:800; color:var(--orange); font-family:'Space Mono',monospace; }
+  .detail-desc { font-size:14px; color:var(--gray); line-height:1.6; margin-bottom:20px; }
+  .detail-qty-row {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .detail-qty-label { font-weight:700; font-size:14px; }
+  .detail-qty-ctrl { display:flex; align-items:center; gap:14px; }
+  .detail-qty-btn {
+    width:36px; height:36px; border-radius:10px;
+    border:2px solid var(--border); background:none; cursor:pointer;
+    font-size:20px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; transition:all 0.2s; color:var(--black);
+  }
+  .detail-qty-btn:hover { border-color:var(--orange); color:var(--orange); }
+  .detail-qty-val { font-family:'Space Mono',monospace; font-weight:700; font-size:18px; min-width:28px; text-align:center; }
+
+  /* ─── QR PAYMENT ─── */
+  .payment-steps {
+    display:flex; gap:8px; margin-bottom:24px;
+  }
+  .step-dot {
+    flex:1; height:4px; border-radius:100px;
+    background:var(--border); transition:background 0.3s;
+  }
+  .step-dot.done { background:var(--orange); }
+  .step-panel { display:none; }
+  .step-panel.active { display:block; }
+  .qr-box {
+    background: var(--white); border: 2px solid var(--border);
+    border-radius:20px; padding:24px;
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+    margin-bottom:20px;
+  }
+  .qr-img {
+    width:200px; height:200px;
+    image-rendering:pixelated;
+  }
+  .qr-amount { font-size:24px; font-weight:800; color:var(--black); font-family:'Space Mono',monospace; }
+  .qr-info { font-size:12px; color:var(--gray); text-align:center; line-height:1.5; }
+  .btn-download {
+    width:100%; padding:14px; background:var(--black);
+    color:var(--white); border:none; border-radius:12px;
+    font-family:'Syne',sans-serif; font-size:15px; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-bottom:12px; transition:background 0.2s;
+  }
+  .btn-download:hover { background:var(--gray-dark); }
+  .btn-confirm-pay {
+    width:100%; padding:14px; background:var(--success);
+    color:var(--white); border:none; border-radius:12px;
+    font-family:'Syne',sans-serif; font-size:15px; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:background 0.2s;
+  }
+  .btn-confirm-pay:hover { opacity:0.9; }
+
+  /* order summary in checkout */
+  .checkout-summary {
+    background:var(--white); border:1px solid var(--border);
+    border-radius:14px; padding:16px; margin-bottom:20px;
+  }
+  .checkout-row {
+    display:flex; justify-content:space-between;
+    font-size:14px; margin-bottom:8px; color:var(--gray);
+  }
+  .checkout-row.total {
+    font-size:17px; font-weight:800; color:var(--black);
+    border-top:2px solid var(--border); padding-top:10px; margin-top:4px;
+  }
+  .checkout-row.total span:last-child { color:var(--orange); font-family:'Space Mono',monospace; }
+
+  /* ─── ORDER SUCCESS ─── */
+  .success-view { text-align:center; padding:32px 0; }
+  .success-icon { font-size:64px; margin-bottom:16px; }
+  .success-title { font-size:22px; font-weight:800; margin-bottom:8px; }
+  .success-sub { font-size:14px; color:var(--gray); margin-bottom:28px; line-height:1.5; }
+  .order-code {
+    background:var(--black); color:var(--orange);
+    font-family:'Space Mono',monospace; font-size:20px; font-weight:700;
+    padding:14px 20px; border-radius:12px; margin-bottom:24px;
+    letter-spacing:3px;
+  }
+
+  /* ─── NOVEDADES / BANNER PROMO ─── */
+  .promo-scroll {
+    display:flex; gap:14px; padding:0 20px;
+    overflow-x:auto; scrollbar-width:none;
+  }
+  .promo-scroll::-webkit-scrollbar { display:none; }
+  .promo-card {
+    flex-shrink:0; width:280px; height:140px;
+    border-radius:20px; overflow:hidden; position:relative;
+    display:flex; align-items:flex-end; padding:16px;
+  }
+  .promo-card-content { position:relative; z-index:2; }
+  .promo-tag { font-size:10px; font-weight:700; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .promo-title { font-size:16px; font-weight:800; color:var(--white); line-height:1.2; }
+  .promo-sub { font-size:12px; color:rgba(255,255,255,0.8); }
+
+  /* spacing at bottom for nav */
+  .page-bottom { height:80px; }
+
+  /* ─── FILTER/SEARCH ACTIVE STATE ─── */
+  .collapsible-section {
+    transition: opacity 0.25s ease, max-height 0.35s ease;
+    max-height: 2000px; overflow: hidden; opacity: 1;
+  }
+  .collapsible-section.hidden {
+    max-height: 0 !important; opacity: 0; margin: 0 !important; padding: 0 !important; pointer-events:none;
+  }
+
+  /* Search active: highlight results area */
+  .search-active-label {
+    display: none;
+    align-items: center; justify-content: space-between;
+    padding: 10px 20px 0;
+  }
+  .search-active-label.visible { display: flex; }
+  .search-active-text {
+    font-size: 13px; font-weight: 700; color: var(--orange);
+  }
+  .search-clear-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 12px; color: var(--gray); font-family: 'Syne', sans-serif;
+    font-weight: 600; display: flex; align-items: center; gap: 4px;
+    padding: 4px 8px; border-radius: 6px; transition: background 0.2s, color 0.2s;
+  }
+  .search-clear-btn:hover { background: var(--border); color: var(--black); }
+
+  /* Category filter active indicator */
+  .filter-bar {
+    display: none;
+    align-items: center; justify-content: space-between;
+    padding: 8px 20px 0;
+  }
+  .filter-bar.visible { display: flex; }
+  .filter-bar-label {
+    font-size: 12px; color: var(--gray); font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .filter-bar-label strong { color: var(--orange); font-size: 13px; }
+  .filter-clear-btn {
+    background: var(--orange); color: white;
+    border: none; cursor: pointer; border-radius: 100px;
+    font-size: 11px; font-weight: 700; font-family: 'Syne', sans-serif;
+    padding: 4px 12px; transition: background 0.2s;
+  }
+  .filter-clear-btn:hover { background: var(--orange-dark); }
+
+  /* Section title count badge */
+  .count-badge {
+    background: var(--orange); color: white;
+    font-size: 11px; font-weight: 700; font-family: 'Space Mono', monospace;
+    padding: 2px 8px; border-radius: 100px; margin-left: 8px;
+  }
+
+  /* ─── FORM ─── */
+  .form-group { margin-bottom:16px; }
+  .form-label { font-size:13px; font-weight:700; margin-bottom:6px; display:block; }
+  .form-input {
+    width:100%; padding:12px 16px;
+    border: 2px solid var(--border); border-radius:12px;
+    font-family:'Syne',sans-serif; font-size:14px;
+    outline:none; transition:border-color 0.2s; color:var(--black);
+  }
+  .form-input:focus { border-color:var(--orange); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  /* empty state for filtered */
+  .empty-state { text-align:center; padding:40px 20px; color:var(--gray); }
+  .empty-state-icon { font-size:48px; margin-bottom:12px; }
+  .empty-state-text { font-size:15px; font-weight:600; }
+
+  /* chip discount */
+  .chip-discount {
+    background:#FFF3E8; color:var(--orange); border-radius:6px;
+    padding:2px 8px; font-size:11px; font-weight:700;
+    font-family:'Space Mono',monospace;
+  }
+
+  .page-content {
+    padding-bottom: 80px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <a class="logo" href="#">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjQwIiB2aWV3Qm94PSIwIDAgMTQwIDQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDwhLS0gQ2FydCBpY29uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIsMikiPgogICAgPHBhdGggZD0iTTYgMiBMNCAwIiBzdHJva2U9IiM5OTkiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjE3IiBjeT0iMTciIHI9IjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNDdDMjAiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPHBhdGggZD0iTTE3IDIgTDE3IDMyIiBzdHJva2U9IiNGNDdDMjAiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBkPSJNMiAxNyBMMzIgMTciIHN0cm9rZT0iI0Y0N0MyMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxjaXJjbGUgY3g9IjExIiBjeT0iMzUiIHI9IjMiIGZpbGw9IiMxMTEiLz4KICAgIDxjaXJjbGUgY3g9IjIzIiBjeT0iMzUiIHI9IjMiIGZpbGw9IiMxMTEiLz4KICA8L2c+CiAgPHRleHQgeD0iNDYiIHk9IjE5IiBmaWxsPSIjRjQ3QzIwIiBmb250LWZhbWlseT0iU3luZSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iODAwIj5iaXQ8L3RleHQ+CiAgPHRleHQgeD0iNDYiIHk9IjM1IiBmaWxsPSIjRjhGOEY4IiBmb250LWZhbWlseT0iU3luZSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iODAwIj5jb21tZXJjZTwvdGV4dD4KPC9zdmc+" alt="BitCommerce">
+  </a>
+  <div class="header-actions">
+    <button class="btn-icon" onclick="openModal('cartModal')" title="Carrito">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <div class="search-wrap">
+    <span class="search-icon">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </span>
+    <input class="search-input" type="text" placeholder="Buscar productos..." id="searchInput" oninput="filterProducts()">
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page-content" id="pageContent">
+
+  <!-- CATEGORIES -->
+  <div class="categories" id="categoryList">
+    <button class="cat-btn active" onclick="filterByCategory(this,'todos')">Todos</button>
+    <button class="cat-btn" onclick="filterByCategory(this,'tazas')">☕ Tazas</button>
+    <button class="cat-btn" onclick="filterByCategory(this,'poleras')">👕 Poleras</button>
+    <button class="cat-btn" onclick="filterByCategory(this,'dados')">🎲 Dados</button>
+    <button class="cat-btn" onclick="filterByCategory(this,'miniaturas')">⚔️ Miniaturas</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="collapsible-section" id="heroSection">
+    <div class="hero">
+      <div class="hero-tag">🔥 Oferta especial</div>
+      <h2>Tech Merch para<br><span>Devs & Nerds</span></h2>
+      <p>Envío gratis en pedidos mayores a $50</p>
+      <button class="hero-btn" onclick="scrollToProducts()">Ver productos →</button>
+    </div>
+  </div>
+
+  <!-- NOVEDADES -->
+  <div class="section collapsible-section" id="novSection">
+    <div class="section-header">
+      <h3 class="section-title">✨ Novedades</h3>
+    </div>
+    <div class="promo-scroll">
+      <div class="promo-card" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+        <div class="promo-card-content">
+          <div class="promo-tag">🎲 Edición limitada</div>
+          <div class="promo-title">Dados Vitral<br>Arcano</div>
+        </div>
+      </div>
+      <div class="promo-card" style="background:linear-gradient(135deg,#F47C20,#D4620F);">
+        <div class="promo-card-content">
+          <div class="promo-tag">👕 Colección 2025</div>
+          <div class="promo-title">Poleras Dev<br>& Tech</div>
+        </div>
+      </div>
+      <div class="promo-card" style="background:linear-gradient(135deg,#2d1a4e,#1a0a2e);">
+        <div class="promo-card-content">
+          <div class="promo-tag">⚔️ Nuevo pack</div>
+          <div class="promo-title">Héroes del<br>Reino x4</div>
+        </div>
+      </div>
+      <div class="promo-card" style="background:linear-gradient(135deg,#1a2e1a,#0f1f0f);">
+        <div class="promo-card-content">
+          <div class="promo-tag">☕ Más vendido</div>
+          <div class="promo-title">Taza Developer<br>5 Estrellas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED SCROLL -->
+  <div class="section collapsible-section" id="featuredSection">
+    <div class="section-header">
+      <h3 class="section-title">⚡ Destacados</h3>
+    </div>
+    <div class="products-scroll" id="featuredContainer"></div>
+  </div>
+
+  <!-- FILTER/SEARCH ACTIVE LABELS (only visible when filtering) -->
+  <div class="filter-bar" id="filterBar">
+    <div class="filter-bar-label">Categoría: <strong id="filterBarName"></strong></div>
+    <button class="filter-clear-btn" onclick="clearCategoryFilter()">✕ Ver todos</button>
+  </div>
+  <div class="search-active-label" id="searchLabel">
+    <span class="search-active-text" id="searchLabelText">Resultados de búsqueda</span>
+    <button class="search-clear-btn" onclick="clearSearch()">✕ Limpiar</button>
+  </div>
+
+  <!-- ALL PRODUCTS -->
+  <div class="section" id="allProductsSection">
+    <div class="section-header">
+      <h3 class="section-title" id="gridTitle">Todos los productos<span class="count-badge" id="countBadge"></span></h3>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-state-icon">🔍</div>
+      <div class="empty-state-text">No encontramos productos</div>
+    </div>
+  </div>
+
+  <div class="page-bottom"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="navGo(this,'home')">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Inicio
+  </button>
+  <button class="nav-item" onclick="navGo(this,'search')">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    Buscar
+  </button>
+  <button class="nav-item" onclick="openModal('cartModal')">
+    <div style="position:relative;display:inline-flex;">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="nav-badge" id="navBadge" style="display:none">0</span>
+    </div>
+    Carrito
+  </button>
+  <button class="nav-item" onclick="navGo(this,'offers')">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    Ofertas
+  </button>
+  <button class="nav-item" onclick="navGo(this,'account')">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Cuenta
+  </button>
+</nav>
+
+<!-- ─── MODALS ─── -->
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">
+      Mi carrito 🛒
+      <button class="btn-close" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartFooter"></div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">
+      <span id="detailModalTitle">Producto</span>
+      <button class="btn-close" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">
+      Finalizar compra
+      <button class="btn-close" onclick="closeModal('checkoutModal')">✕</button>
+    </div>
+    <!-- Step progress -->
+    <div class="payment-steps">
+      <div class="step-dot done" id="sd1"></div>
+      <div class="step-dot" id="sd2"></div>
+      <div class="step-dot" id="sd3"></div>
+    </div>
+
+    <!-- Step 1: Info -->
+    <div class="step-panel active" id="step1">
+      <h4 style="font-size:16px;font-weight:800;margin-bottom:16px;">📦 Datos de entrega</h4>
+      <div class="form-group">
+        <label class="form-label">Nombre completo</label>
+        <input class="form-input" type="text" id="fname" placeholder="Ej: Juan Pérez">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="femail" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Teléfono</label>
+        <input class="form-input" type="tel" id="fphone" placeholder="+591 7XXXXXXX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Dirección de entrega</label>
+        <input class="form-input" type="text" id="faddress" placeholder="Calle, número, ciudad">
+      </div>
+      <button class="btn-checkout" onclick="goToStep(2)" style="margin-top:8px;">
+        Continuar → Pago
+      </button>
+    </div>
+
+    <!-- Step 2: Summary + QR -->
+    <div class="step-panel" id="step2">
+      <h4 style="font-size:16px;font-weight:800;margin-bottom:14px;">📋 Resumen de pedido</h4>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <div class="qr-box">
+        <div class="qr-amount" id="qrAmount">$0.00</div>
+        <img class="qr-img" id="qrImage" src="" alt="QR de pago" width="200" height="200">
+        <div class="qr-info">
+          Escanea este código QR con tu app bancaria o billetera digital.<br>
+          <strong>Cuenta: BitCommerce SA · Banco Ejemplo</strong>
+        </div>
+      </div>
+      <button class="btn-download" onclick="downloadQR()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar QR para pago posterior
+      </button>
+      <button class="btn-confirm-pay" onclick="goToStep(3)">
+        ✅ Confirmar pago realizado
+      </button>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div class="step-panel" id="step3">
+      <div class="success-view">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">¡Pedido confirmado!</div>
+        <div class="success-sub">Tu pedido ha sido registrado exitosamente.<br>Recibirás un email de confirmación pronto.</div>
+        <div class="order-code" id="orderCode">BIT-XXXX</div>
+        <button class="btn-checkout" onclick="finishOrder()">
+          🏠 Volver al inicio
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────
+// RUTA BASE DE IMÁGENES — cambia solo esta línea para mover la carpeta
+// ─────────────────────────────────────────────────────────────────
+const IMG = 'images/';
+
+// ─── PRODUCTOS ────────────────────────────────────────────────────
+// Para cambiar una imagen, edita únicamente el campo  image: IMG + 'nombre-archivo.jpg'
+// ─────────────────────────────────────────────────────────────────
+const PRODUCTS = [
+
+  // ── TAZAS ────────────────────────────────────────────────────────
+  { id:1,  category:'tazas',      featured:true,  badge:'Más vendido',
+    name:'Taza Developer 5 Estrellas',           price:18.99, oldPrice:24.99,
+    image: IMG + 'taza6.jpg',
+    desc:'Taza cerámica negra con diseño ⭐ 5 estrellas para developers. 380ml, apta para microondas.' },
+
+  { id:2,  category:'tazas',      featured:false, badge:null,
+    name:'Taza Código en Loop',                  price:16.99, oldPrice:null,
+    image: IMG + 'taza1.jpg',
+    desc:'Taza blanca con código de programador en loop. Perfecta para el café de la mañana.' },
+
+  { id:3,  category:'tazas',      featured:true,  badge:'Oferta',
+    name:'Taza Mi Programador Favorito',         price:14.99, oldPrice:19.99,
+    image: IMG + 'taza8.jpg',
+    desc:'Taza blanca con mensaje especial para regalar al programador que más quieres.' },
+
+  { id:4,  category:'tazas',      featured:false, badge:null,
+    name:'Taza Python Source Code',              price:17.99, oldPrice:null,
+    image: IMG + 'taza4.jpg',
+    desc:'Taza negra con código Python en colores. Syntax highlighting incluido ☕.' },
+
+  { id:5,  category:'tazas',      featured:false, badge:null,
+    name:'Taza Software Engineer Definición',    price:15.99, oldPrice:null,
+    image: IMG + 'taza5.jpg',
+    desc:'Definición formal de Software Engineer. Gran regalo corporativo o personal.' },
+
+  { id:6,  category:'tazas',      featured:false, badge:'Nuevo',
+    name:'Taza Developer Up To Code',            price:16.99, oldPrice:null,
+    image: IMG + 'taza7.jpg',
+    desc:'Taza con ilustración del desarrollador siempre "al día con el código".' },
+
+  { id:7,  category:'tazas',      featured:false, badge:null,
+    name:'Taza Python Logo Blue',                price:19.99, oldPrice:null,
+    image: IMG + 'taza2.jpg',
+    desc:'Taza con logo Python oficial. Interior y asa azul, 350ml.' },
+
+  { id:8,  category:'tazas',      featured:false, badge:'Top',
+    name:'Taza Coffee & Code',                   price:15.99, oldPrice:null,
+    image: IMG + 'taza9.jpg',
+    desc:'Taza negra minimalista: coffee → code → create. El ciclo del dev perfecto.' },
+
+  // ── POLERAS ──────────────────────────────────────────────────────
+  { id:9,  category:'poleras',    featured:true,  badge:'Nuevo',
+    name:'Polera Developer Negra',               price:29.99, oldPrice:39.99,
+    image: IMG + 'polera12.jpg',
+    desc:'Polera negra con diseño de programación. 100% algodón, tallas S-XXL.' },
+
+  { id:10, category:'poleras',    featured:false, badge:null,
+    name:'Polera Stack Overflow Edition',        price:27.99, oldPrice:null,
+    image: IMG + 'polera15.jpg',
+    desc:'Manga larga negra con el clásico diseño Stack Overflow para devs. 100% algodón.' },
+
+  { id:11, category:'poleras',    featured:false, badge:'Oferta',
+    name:'Polera C#DEV Pixel Art',               price:24.99, oldPrice:29.99,
+    image: IMG + 'polera16.jpg',
+    desc:'Polera negra con diseño pixel art de C# Developer. Para los amantes de .NET.' },
+
+  { id:12, category:'poleras',    featured:false, badge:null,
+    name:'Polera Tech Minimalista',              price:26.99, oldPrice:null,
+    image: IMG + 'polera7.jpg',
+    desc:'Polera con diseño tech minimalista. Corte moderno, 100% algodón peinado.' },
+
+  { id:13, category:'poleras',    featured:false, badge:null,
+    name:'Polera Dev Retro',                     price:23.99, oldPrice:null,
+    image: IMG + 'polera10.jpg',
+    desc:'Polera con estética retro de consola. Perfecta para los amantes del código clásico.' },
+
+  { id:14, category:'poleras',    featured:false, badge:null,
+    name:'Polera Full Stack',                    price:25.99, oldPrice:null,
+    image: IMG + 'polera11.jpg',
+    desc:'Polera Full Stack Developer. Para quienes dominan front, back y todo lo que hay en medio.' },
+
+  { id:15, category:'poleras',    featured:false, badge:null,
+    name:'Polera Git & Code',                    price:24.99, oldPrice:null,
+    image: IMG + 'polera13.jpg',
+    desc:'Polera con diseño de control de versiones. Commit, push, repeat.' },
+
+  { id:16, category:'poleras',    featured:false, badge:null,
+    name:'Polera Backend Dev',                   price:24.99, oldPrice:null,
+    image: IMG + 'polera14.jpg',
+    desc:'Polera para el desarrollador de backend. Porque la magia real ocurre en el servidor.' },
+
+  { id:17, category:'poleras',    featured:true,  badge:'Top',
+    name:'Polera DevOps Pipeline',               price:32.99, oldPrice:39.99,
+    image: IMG + 'polera17.jpg',
+    desc:'Polera DevOps con diseño de pipeline CI/CD. Para quienes automatizan el mundo.' },
+
+  { id:18, category:'poleras',    featured:false, badge:null,
+    name:'Polera Cloud Architecture',            price:31.99, oldPrice:null,
+    image: IMG + 'polera18.jpg',
+    desc:'Polera con diagrama de arquitectura cloud. AWS, GCP, Azure — el poder de la nube.' },
+
+  { id:19, category:'poleras',    featured:false, badge:null,
+    name:'Polera Machine Learning',              price:33.99, oldPrice:null,
+    image: IMG + 'polera19.jpg',
+    desc:'Polera de Machine Learning con red neuronal ilustrada. Para los data scientists.' },
+
+  { id:20, category:'poleras',    featured:false, badge:null,
+    name:'Polera Open Source',                   price:22.99, oldPrice:null,
+    image: IMG + 'polera20.jpg',
+    desc:'Polera Open Source. Porque el mejor código es el que se comparte.' },
+
+  { id:21, category:'poleras',    featured:false, badge:null,
+    name:'Polera API REST',                      price:23.99, oldPrice:null,
+    image: IMG + 'polera21.jpg',
+    desc:'Polera API REST con métodos HTTP. GET, POST, PUT, DELETE — el lenguaje universal.' },
+
+  // ── DADOS ────────────────────────────────────────────────────────
+  { id:22, category:'dados',      featured:true,  badge:'Nuevo',
+    name:'Set Dados Vitral Arcano',              price:34.99, oldPrice:44.99,
+    image: IMG + 'dados1.jpg',
+    desc:'Set de 7 dados de resina con efecto vitral holográfico. D4, D6, D8, D10, D12, D20 y D%. Edición limitada.' },
+
+  { id:23, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Dragón Oscuro',              price:28.99, oldPrice:null,
+    image: IMG + 'dados2.jpg',
+    desc:'Set completo de 7 dados con temática de dragón. Resina premium, bordes nítidos. Para campaña de mazmorra.' },
+
+  { id:24, category:'dados',      featured:false, badge:'Oferta',
+    name:'Set Dados Runas Élficas',              price:22.99, oldPrice:29.99,
+    image: IMG + 'dados3.jpg',
+    desc:'7 dados con runas élficas grabadas. Superficie resistente, colores intensos. Incluye bolsa de terciopelo.' },
+
+  { id:25, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Galaxia Cósmica',            price:27.99, oldPrice:null,
+    image: IMG + 'dados4.jpg',
+    desc:'Dados de resina con efecto galaxia en azul profundo y destellos dorados. El favorito de los Dungeon Masters.' },
+
+  { id:26, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Llama Berserker',            price:25.99, oldPrice:null,
+    image: IMG + 'dados5.jpg',
+    desc:'Dados con degradado de llamas en naranja y rojo. Para el guerrero que nunca se rinde.' },
+
+  { id:27, category:'dados',      featured:true,  badge:'Top',
+    name:'Set Dados Cristal Abisal',             price:39.99, oldPrice:49.99,
+    image: IMG + 'dados6.jpg',
+    desc:'Dados transparentes con núcleo abissal oscuro. Efecto visual único en cada tirada. D&D compatible.' },
+
+  { id:28, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Bosque Feérico',             price:24.99, oldPrice:null,
+    image: IMG + 'dados7.jpg',
+    desc:'Dados en tonos verdes y dorados con motivos de hojas y naturaleza. Para druidas y rangers.' },
+
+  { id:29, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Tormenta Arcana',            price:26.99, oldPrice:null,
+    image: IMG + 'dados8.jpg',
+    desc:'Dados con efecto tormenta eléctrica en azul eléctrico y blanco. Para el hechicero del trueno.' },
+
+  { id:30, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Sangre del Dragón',          price:23.99, oldPrice:null,
+    image: IMG + 'dados9.jpg',
+    desc:'Dados en rojo intenso con detalles negros. Para las campañas más épicas y peligrosas.' },
+
+  { id:31, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Necromántico',               price:29.99, oldPrice:null,
+    image: IMG + 'dados10.jpg',
+    desc:'Dados de resina oscura con runas de necrómante. Para el maestro de los no-muertos.' },
+
+  { id:32, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Aurora Boreal',              price:31.99, oldPrice:null,
+    image: IMG + 'dados11.jpg',
+    desc:'Dados con efecto aurora boreal en azul, verde y violeta. Edición especial de coleccionista.' },
+
+  { id:33, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Océano Profundo',            price:24.99, oldPrice:null,
+    image: IMG + 'dados12.jpg',
+    desc:'Dados en azul oceánico con destellos plateados. Para aventuras submarinas y magia del agua.' },
+
+  { id:34, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Desierto Dorado',            price:27.99, oldPrice:null,
+    image: IMG + 'dados13.jpg',
+    desc:'Dados dorados con arena y sol del desierto. Para aventuras en tierras áridas y misterios antiguos.' },
+
+  { id:35, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Sombra Astral',              price:33.99, oldPrice:null,
+    image: IMG + 'dados14.jpg',
+    desc:'Dados negros con brillo astral plateado. Para el pícaro que opera en las sombras.' },
+
+  { id:36, category:'dados',      featured:false, badge:null,
+    name:'Set Dados Lava Volcánica',             price:26.99, oldPrice:null,
+    image: IMG + 'dados15.jpg',
+    desc:'Dados con efecto lava en rojo, naranja y negro. Perfectos para el bárbaro elemental.' },
+
+  // ── MINIATURAS ───────────────────────────────────────────────────
+  { id:37, category:'miniaturas', featured:true,  badge:'Nuevo',
+    name:'Miniatura Héroe Élfico',               price:18.99, oldPrice:null,
+    image: IMG + 'minuatura1.jpg',
+    desc:'Miniatura de 28mm del héroe élfico del bosque. Detalle excepcional, lista para pintar. Resina de alta calidad.' },
+
+  { id:38, category:'miniaturas', featured:false, badge:null,
+    name:'Pack Miniaturas Criaturas',            price:42.99, oldPrice:54.99,
+    image: IMG + 'minuatura2.jpg',
+    desc:'Pack de miniaturas de criaturas fantásticas. Incluye orco, troll y elemental. 28mm, resina premium.' },
+
+  { id:39, category:'miniaturas', featured:false, badge:'Oferta',
+    name:'Miniatura Guerrera de Élite',          price:15.99, oldPrice:20.99,
+    image: IMG + 'minuatura3.jpg',
+    desc:'Miniatura de 32mm de la guerrera de élite con armadura completa. Poses dinámicas, fácil de pintar.' },
+
+  { id:40, category:'miniaturas', featured:false, badge:null,
+    name:'Miniatura Mago Arcano',                price:16.99, oldPrice:null,
+    image: IMG + 'minuatura5.jpg',
+    desc:'Miniatura del archimago con báculo y grimorio. Detalle de capa y runas grabadas. Ideal para el mago de tu party.' },
+
+  { id:41, category:'miniaturas', featured:false, badge:null,
+    name:'Miniatura Pícaro de las Sombras',      price:14.99, oldPrice:null,
+    image: IMG + 'miniatura6.jpg',
+    desc:'Miniatura del pícaro con capucha y dagas. Pose sigilosa y detalles finos. 28mm, resina de calidad.' },
+
+  { id:42, category:'miniaturas', featured:true,  badge:'Pack',
+    name:'Pack Héroes del Reino x4',             price:54.99, oldPrice:69.99,
+    image: IMG + 'miniatura7.jpg',
+    desc:'Pack de 4 miniaturas de héroes: guerrero, mago, pícaro y clérigo. 28mm, resina premium. El pack más completo para tu party.' },
+];
+
+let cart = [];
+let currentCategory = 'todos';
+let detailQty = 1;
+let checkoutStep = 1;
+
+// ─── SECTION VISIBILITY ────────────────────────────────────────
+function updateSectionVisibility() {
+  const query = document.getElementById('searchInput').value.trim();
+  const isFiltered = currentCategory !== 'todos';
+  const isSearching = query.length > 0;
+  const shouldCollapse = isFiltered || isSearching;
+
+  ['heroSection', 'novSection', 'featuredSection'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', shouldCollapse);
+  });
+
+  // Filter bar (category indicator)
+  const filterBar = document.getElementById('filterBar');
+  filterBar.classList.toggle('visible', isFiltered && !isSearching);
+  if (isFiltered) document.getElementById('filterBarName').textContent = currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1);
+
+  // Search label
+  const searchLabel = document.getElementById('searchLabel');
+  searchLabel.classList.toggle('visible', isSearching);
+  if (isSearching) document.getElementById('searchLabelText').textContent = `Resultados para "${query}"`;
+
+  // Scroll to top of products area when filter/search activates
+  if (shouldCollapse) {
+    setTimeout(() => {
+      document.getElementById('allProductsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+}
+
+// ─── RENDER ────────────────────────────────────────────────────
+function renderProducts() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  let items = PRODUCTS;
+  if (currentCategory !== 'todos') items = items.filter(p => p.category === currentCategory);
+  if (query) items = items.filter(p => p.name.toLowerCase().includes(query));
+
+  const grid = document.getElementById('productsGrid');
+  const empty = document.getElementById('emptyState');
+  const countBadge = document.getElementById('countBadge');
+
+  // Update count badge
+  countBadge.textContent = items.length > 0 ? items.length : '';
+  countBadge.style.display = items.length > 0 ? 'inline-block' : 'none';
+
+  if (items.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    grid.innerHTML = items.map(p => productCardHTML(p)).join('');
+  }
+
+  // Featured
+  const featured = PRODUCTS.filter(p => p.featured);
+  document.getElementById('featuredContainer').innerHTML = featured.map(p => `
+    <div class="product-card-sm" onclick="openDetail(${p.id})">
+      <div class="product-img-wrap"><img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/300x300/1a1a1a/F47C20?text=BitCommerce'"></div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">$${p.price.toFixed(2)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  updateSectionVisibility();
+}
+
+function productCardHTML(p) {
+  const inCart = cart.find(c => c.id === p.id);
+  return `
+  <div class="product-card" onclick="openDetail(${p.id})">
+    <div class="product-img-wrap">
+      <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/400x400/1a1a1a/F47C20?text=BitCommerce'" loading="lazy">
+      ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+        <div class="product-price">$${p.price.toFixed(2)}</div>
+        ${p.oldPrice ? `<div class="product-price-old">$${p.oldPrice.toFixed(2)}</div>` : ''}
+        ${p.oldPrice ? `<span class="chip-discount">-${Math.round((1-p.price/p.oldPrice)*100)}%</span>` : ''}
+      </div>
+      <button class="btn-add-cart" onclick="event.stopPropagation();quickAdd(${p.id})">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        ${inCart ? 'En carrito (' + inCart.qty + ')' : 'Agregar'}
+      </button>
+    </div>
+  </div>`;
+}
+
+// ─── CART ──────────────────────────────────────────────────────
+function quickAdd(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) {
+    existing.qty++;
+    showToast(`+1 → ${p.name.slice(0,30)}...`, 'info');
+  } else {
+    cart.push({...p, qty:1});
+    showToast(`✓ ${p.name.slice(0,30)}... al carrito`, 'success');
+  }
+  updateCartUI();
+  renderProducts();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+  document.getElementById('navBadge').textContent = total;
+  document.getElementById('navBadge').style.display = total > 0 ? 'flex' : 'none';
+  // bump animation
+  const badge = document.getElementById('cartBadge');
+  badge.classList.remove('bump');
+  void badge.offsetWidth;
+  badge.classList.add('bump');
+  setTimeout(() => badge.classList.remove('bump'), 400);
+}
+
+function renderCart() {
+  const items = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    items.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>Tu carrito está vacío</div><div style="font-size:12px;margin-top:6px;color:var(--gray-light)">¡Agrega tus productos favoritos!</div></div>`;
+    footer.innerHTML = '';
+    return;
+  }
+
+  items.innerHTML = cart.map(item => `
+  <div class="cart-item">
+    <div class="cart-item-img"><img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/200x200/1a1a1a/F47C20?text=BC'"></div>
+    <div class="cart-item-info">
+      <div class="cart-item-name">${item.name}</div>
+      <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+        <span class="qty-val">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+      </div>
+    </div>
+    <button class="btn-remove" onclick="removeFromCart(${item.id})" title="Eliminar">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+    </button>
+  </div>`).join('');
+
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  footer.innerHTML = `
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val">$${total.toFixed(2)}</span>
+    </div>
+    <button class="btn-checkout" onclick="startCheckout()">
+      💳 Proceder al pago
+    </button>`;
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty = Math.max(0, item.qty + delta);
+  if (item.qty === 0) {
+    cart = cart.filter(x => x.id !== id);
+    showToast('Producto eliminado del carrito', 'info');
+  }
+  updateCartUI();
+  renderCart();
+  renderProducts();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+  renderCart();
+  renderProducts();
+  showToast('Producto eliminado del carrito', 'info');
+}
+
+// ─── PRODUCT DETAIL ────────────────────────────────────────────
+function openDetail(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  detailQty = 1;
+  document.getElementById('detailModalTitle').textContent = '';
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-img">
+      <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x600/1a1a1a/F47C20?text=BitCommerce'">
+    </div>
+    ${p.badge ? `<div style="margin-bottom:8px"><span class="chip-discount">${p.badge}</span></div>` : ''}
+    <div class="detail-name">${p.name}</div>
+    <div class="detail-price-row">
+      <div class="detail-price">$${p.price.toFixed(2)}</div>
+      ${p.oldPrice ? `<div class="product-price-old">$${p.oldPrice.toFixed(2)}</div>` : ''}
+      ${p.oldPrice ? `<span class="chip-discount">-${Math.round((1-p.price/p.oldPrice)*100)}%</span>` : ''}
+    </div>
+    <div class="detail-desc">${p.desc}</div>
+    <div class="detail-qty-row">
+      <span class="detail-qty-label">Cantidad</span>
+      <div class="detail-qty-ctrl">
+        <button class="detail-qty-btn" onclick="changeDetailQty(-1)">−</button>
+        <span class="detail-qty-val" id="detailQtyVal">1</span>
+        <button class="detail-qty-btn" onclick="changeDetailQty(1)">+</button>
+      </div>
+    </div>
+    <button class="btn-checkout" onclick="addDetailToCart(${p.id})">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Agregar al carrito
+    </button>
+  `;
+  openModal('detailModal');
+}
+
+function changeDetailQty(delta) {
+  detailQty = Math.max(1, detailQty + delta);
+  document.getElementById('detailQtyVal').textContent = detailQty;
+}
+
+function addDetailToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) {
+    existing.qty += detailQty;
+  } else {
+    cart.push({...p, qty: detailQty});
+  }
+  updateCartUI();
+  renderProducts();
+  closeModal('detailModal');
+  showToast(`✓ ${detailQty}x ${p.name.slice(0,25)}... al carrito`, 'success');
+}
+
+// ─── CHECKOUT ──────────────────────────────────────────────────
+function startCheckout() {
+  if (cart.length === 0) { showToast('Tu carrito está vacío', 'error'); return; }
+  closeModal('cartModal');
+  checkoutStep = 1;
+  resetCheckoutSteps();
+  openModal('checkoutModal');
+}
+
+function goToStep(step) {
+  if (step === 2) {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const address = document.getElementById('faddress').value.trim();
+    if (!name) { showToast('⚠️ Ingresa tu nombre', 'error'); return; }
+    if (!email || !email.includes('@')) { showToast('⚠️ Ingresa un email válido', 'error'); return; }
+    if (!address) { showToast('⚠️ Ingresa tu dirección', 'error'); return; }
+    buildCheckoutSummary();
+    buildQR();
+  }
+  if (step === 3) {
+    const code = 'BIT-' + Math.random().toString(36).substr(2,4).toUpperCase();
+    document.getElementById('orderCode').textContent = code;
+  }
+
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('step' + step).classList.add('active');
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById('sd' + i).classList.toggle('done', i <= step);
+  }
+  checkoutStep = step;
+}
+
+function buildCheckoutSummary() {
+  const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const shipping = subtotal >= 50 ? 0 : 5.99;
+  const total = subtotal + shipping;
+  document.getElementById('qrAmount').textContent = `$${total.toFixed(2)}`;
+  document.getElementById('checkoutSummary').innerHTML = `
+    ${cart.map(i => `<div class="checkout-row"><span>${i.name.slice(0,28)}... ×${i.qty}</span><span>$${(i.price*i.qty).toFixed(2)}</span></div>`).join('')}
+    <div class="checkout-row"><span>Envío</span><span>${shipping === 0 ? '🎁 Gratis' : '$'+shipping.toFixed(2)}</span></div>
+    <div class="checkout-row total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+  `;
+  return total;
+}
+
+function buildQR() {
+  const total = cart.reduce((s,i) => s + i.price*i.qty, 0) + (cart.reduce((s,i)=>s+i.price*i.qty,0) >= 50 ? 0 : 5.99);
+  // Generate a simple QR-like SVG
+  const qrSVG = generateFakeQR(total);
+  const blob = new Blob([qrSVG], {type:'image/svg+xml'});
+  document.getElementById('qrImage').src = URL.createObjectURL(blob);
+}
+
+function generateFakeQR(amount) {
+  const size = 200;
+  const modules = 25;
+  const mod = size / modules;
+  let cells = '';
+  // Seeded pseudo-random for consistency
+  let seed = Math.floor(amount * 100);
+  function rand() { seed = (seed * 1664525 + 1013904223) & 0xffffffff; return Math.abs(seed) / 0x80000000; }
+  for (let r = 0; r < modules; r++) {
+    for (let c = 0; c < modules; c++) {
+      // Corner patterns
+      const inTL = (r<7 && c<7), inTR = (r<7 && c>=modules-7), inBL = (r>=modules-7 && c<7);
+      let filled = false;
+      if (inTL || inTR || inBL) {
+        const lr = inTL?r:(inTR?r:r-(modules-7)), lc = inTL?c:(inTR?c-(modules-7):c);
+        filled = (lr===0||lr===6||lc===0||lc===6) || (lr>=2&&lr<=4&&lc>=2&&lc<=4);
+      } else {
+        filled = rand() > 0.55;
+      }
+      if (filled) cells += `<rect x="${c*mod}" y="${r*mod}" width="${mod}" height="${mod}" fill="#111"/>`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="white"/>${cells}<text x="${size/2}" y="${size-4}" text-anchor="middle" font-size="9" fill="#F47C20" font-family="monospace">BitCommerce · $${amount.toFixed(2)}</text></svg>`;
+}
+
+function downloadQR() {
+  const img = document.getElementById('qrImage');
+  const a = document.createElement('a');
+  a.href = img.src;
+  a.download = 'bitcommerce-pago-qr.svg';
+  a.click();
+  showToast('✓ QR descargado correctamente', 'success');
+}
+
+function finishOrder() {
+  cart = [];
+  updateCartUI();
+  renderProducts();
+  closeModal('checkoutModal');
+  document.getElementById('fname').value = '';
+  document.getElementById('femail').value = '';
+  document.getElementById('fphone').value = '';
+  document.getElementById('faddress').value = '';
+  showToast('🎉 ¡Gracias por tu compra! Te contactaremos pronto.', 'success');
+}
+
+function resetCheckoutSteps() {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('step1').classList.add('active');
+  for (let i = 1; i <= 3; i++) document.getElementById('sd'+i).classList.toggle('done', i===1);
+}
+
+// ─── MODALS ────────────────────────────────────────────────────
+function openModal(id) {
+  if (id === 'cartModal') renderCart();
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) closeModal(el.id); });
+});
+
+// ─── FILTERS ───────────────────────────────────────────────────
+function filterByCategory(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCategory = cat;
+  const titles = { todos: 'Todos los productos', tazas: 'Tazas', poleras: 'Poleras', dados: '🎲 Dados RPG', miniaturas: '⚔️ Miniaturas' };
+  document.getElementById('gridTitle').innerHTML = (titles[cat] || cat) + '<span class="count-badge" id="countBadge"></span>';
+  renderProducts();
+}
+
+function clearCategoryFilter() {
+  currentCategory = 'todos';
+  document.querySelectorAll('.cat-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+  document.getElementById('gridTitle').innerHTML = 'Todos los productos<span class="count-badge" id="countBadge"></span>';
+  renderProducts();
+}
+
+function filterProducts() { renderProducts(); }
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  renderProducts();
+}
+
+function scrollToProducts() {
+  document.getElementById('allProductsSection').scrollIntoView({behavior:'smooth'});
+}
+
+function navGo(btn, page) {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (page === 'search') document.getElementById('searchInput').focus();
+  if (page === 'offers') {
+    currentCategory = 'todos';
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.cat-btn')[0].classList.add('active');
+    renderProducts();
+    showToast('🔥 Mostrando todos los productos en oferta', 'info');
+  }
+  if (page === 'account') {
+    showToast('👤 Inicio de sesión próximamente', 'info');
+  }
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────
+function showToast(msg, type='info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icons = {success:'✅', error:'❌', info:'ℹ️'};
+  t.innerHTML = `<span class="toast-icon">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('exit');
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+}
+
+// ─── INIT ──────────────────────────────────────────────────────
+renderProducts();
+</script>
+</body>
+</html>
